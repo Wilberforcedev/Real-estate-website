@@ -1,41 +1,5 @@
 const TOPICS = [
   {
-    title: 'Buying a home',
-    intro: 'Prepare before you start viewing properties.',
-    points: [
-      'Set a total budget that includes deposit, fees, taxes, insurance, and ongoing maintenance.',
-      'Compare homes using the same criteria, such as location, condition, commute, and future needs.',
-      'Review ownership documents and arrange an independent inspection before committing.',
-    ],
-  },
-  {
-    title: 'Selling a property',
-    intro: 'Make the home easy to assess and compare.',
-    points: [
-      'Compare recent sales of similar homes in the same area before setting an asking price.',
-      'Prepare clear photos, accurate room measurements, and a concise list of improvements.',
-      'Review each offer alongside its conditions, timing, and evidence of financing.',
-    ],
-  },
-  {
-    title: 'Understanding financing',
-    intro: 'Look beyond the advertised monthly payment.',
-    points: [
-      'Compare the full cost of borrowing, including interest, fees, insurance, and any required charges.',
-      'Check how the payment changes if the rate or loan term changes.',
-      'Keep a reserve for repairs and other ownership costs after making the deposit.',
-    ],
-  },
-  {
-    title: 'Renting with confidence',
-    intro: 'Know the terms before signing a lease.',
-    points: [
-      'Confirm the rent, deposit, payment dates, renewal terms, and notice period in writing.',
-      'Record the property condition at move-in and understand who handles repairs.',
-      'Include utilities, transport, and other regular costs when comparing places.',
-    ],
-  },
-  {
     title: 'Property investment',
     intro: 'Assess both income potential and downside risk.',
     points: [
@@ -45,7 +9,7 @@ const TOPICS = [
     ],
   },
   {
-    title: 'Reading market trends',
+    title: 'Market trends',
     intro: 'Use local evidence and check when it was collected.',
     points: [
       'Track available listings, recent completed sales, and how long homes take to sell.',
@@ -70,14 +34,14 @@ export function RealEstateTopics() {
             id="real-estate-topics-title"
             className="font-serif text-3xl font-medium tracking-tight text-[#27362d] sm:text-4xl"
           >
-            Make your next move with more confidence
+            Property investment and market trends
           </h2>
           <p className="mt-3 text-sm leading-6 text-[#77766e]">
-            Explore practical starting points for buying, selling, renting, and understanding property.
+            Practical starting points for assessing an investment and understanding local market activity.
           </p>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3 md:grid-cols-2">
           {TOPICS.map((topic) => (
             <details
               key={topic.title}
