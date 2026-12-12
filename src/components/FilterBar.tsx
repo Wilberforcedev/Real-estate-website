@@ -57,6 +57,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
     (filters.minBeds > 0 ? 1 : 0) +
     (filters.minBaths > 0 ? 1 : 0) +
     (filters.minSqFt > 0 ? 1 : 0) +
+    (filters.maxSqFt < 20000 ? 1 : 0) +
     filters.amenities.length;
 
   const togglePropertyType = (type: PropertyType) => {
@@ -133,7 +134,10 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                       max={5000000}
                       step={100000}
                       value={filters.minPrice}
-                      onChange={(e) => setFilters(prev => ({ ...prev, minPrice: Number(e.target.value) }))}
+                      onChange={(e) => {
+                        const minPrice = Number(e.target.value);
+                        setFilters(prev => ({ ...prev, minPrice, maxPrice: Math.max(prev.maxPrice, minPrice) }));
+                      }}
                       className="w-full accent-[#5C6B4E] h-1.5 bg-[#E8E6E1] rounded-lg cursor-pointer"
                     />
                   </div>
@@ -145,7 +149,10 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                       max={10000000}
                       step={250000}
                       value={filters.maxPrice}
-                      onChange={(e) => setFilters(prev => ({ ...prev, maxPrice: Number(e.target.value) }))}
+                      onChange={(e) => {
+                        const maxPrice = Number(e.target.value);
+                        setFilters(prev => ({ ...prev, maxPrice, minPrice: Math.min(prev.minPrice, maxPrice) }));
+                      }}
                       className="w-full accent-[#5C6B4E] h-1.5 bg-[#E8E6E1] rounded-lg cursor-pointer"
                     />
                   </div>
@@ -444,7 +451,10 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                     <span className="text-[11px] font-medium text-[#8C8A85] mb-1 block">Min Sq Ft</span>
                     <select
                       value={filters.minSqFt}
-                      onChange={(e) => setFilters(prev => ({ ...prev, minSqFt: Number(e.target.value) }))}
+                      onChange={(e) => {
+                        const minSqFt = Number(e.target.value);
+                        setFilters(prev => ({ ...prev, minSqFt, maxSqFt: Math.max(prev.maxSqFt, minSqFt) }));
+                      }}
                       className="w-full bg-[#F3F1ED] border border-[#E8E6E1] rounded-xl p-2.5 text-xs font-semibold text-[#3E3C38]"
                     >
                       <option value={0}>No Min</option>
@@ -459,7 +469,10 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                     <span className="text-[11px] font-medium text-[#8C8A85] mb-1 block">Max Sq Ft</span>
                     <select
                       value={filters.maxSqFt}
-                      onChange={(e) => setFilters(prev => ({ ...prev, maxSqFt: Number(e.target.value) }))}
+                      onChange={(e) => {
+                        const maxSqFt = Number(e.target.value);
+                        setFilters(prev => ({ ...prev, maxSqFt, minSqFt: Math.min(prev.minSqFt, maxSqFt) }));
+                      }}
                       className="w-full bg-[#F3F1ED] border border-[#E8E6E1] rounded-xl p-2.5 text-xs font-semibold text-[#3E3C38]"
                     >
                       <option value={20000}>No Max</option>
