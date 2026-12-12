@@ -11,7 +11,8 @@ import {
   X, 
   Sparkles,
   Bookmark,
-  Bell
+  Bell,
+  Link2
 } from 'lucide-react';
 import { FilterState, PropertyType } from '../types';
 import { ALL_AMENITIES_LIST } from '../data/mockProperties';
@@ -24,6 +25,7 @@ interface FilterBarProps {
   setViewMode: (mode: 'split' | 'grid' | 'map') => void;
   onResetFilters: () => void;
   onOpenSavedSearchesModal: () => void;
+  onShareSearch: () => void;
 }
 
 const PROPERTY_TYPES: PropertyType[] = [
@@ -43,7 +45,8 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   viewMode,
   setViewMode,
   onResetFilters,
-  onOpenSavedSearchesModal
+  onOpenSavedSearchesModal,
+  onShareSearch
 }) => {
   const [showAmenitiesModal, setShowAmenitiesModal] = useState(false);
   const [showMoreFiltersModal, setShowMoreFiltersModal] = useState(false);
@@ -244,6 +247,17 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             >
               <Bookmark className="w-3.5 h-3.5 text-[#5C6B4E]" />
               <span className="hidden sm:inline">Save Search</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onShareSearch}
+              aria-label="Share current search"
+              title="Copy a link to the current search"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#E8E6E1] bg-white text-[#5C6B4E] text-xs font-bold transition-all hover:bg-[#F3F1ED]"
+            >
+              <Link2 className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Share</span>
             </button>
 
             {/* Reset Filters */}

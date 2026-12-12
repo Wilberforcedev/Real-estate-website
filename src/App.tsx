@@ -14,6 +14,7 @@ import { RealEstateTopics } from './components/RealEstateTopics';
 import { Property, FilterState, TourBooking, AgentInquiry, SavedSearch } from './types';
 import { INITIAL_PROPERTIES } from './data/mockProperties';
 import { clearRemoteState, loadRemoteProperties, loadRemoteState, saveRemoteState } from './lib/remoteState';
+import { createSearchUrl, parseFiltersFromSearch } from './lib/searchUrl';
 import { Sparkles, Building2, MapPin, CheckCircle2, AlertCircle, ArrowUpRight, ShieldCheck } from 'lucide-react';
 
 const INITIAL_FILTER_STATE: FilterState = {
@@ -85,8 +86,15 @@ export default function App() {
   const [dataSyncStatus, setDataSyncStatus] = useState<'syncing' | 'synced' | 'offline'>('syncing');
 
   // Filter State & View Mode
-  const [filters, setFilters] = useState<FilterState>(INITIAL_FILTER_STATE);
+  const [filters, setFilters] = useState<FilterState>(() => parseFiltersFromSearch(window.location.search, INITIAL_FILTER_STATE));
   const [viewMode, setViewMode] = useState<'split' | 'grid' | 'map'>('grid');
+
+  useEffect(() => {
+    const nextUrl = createSearchUrl(filters, window.location.href);
+    if (nextUrl !== window.location.href) {
+      window.history.replaceState(window.history.state, '', nextUrl);
+    }
+  }, [filters]);
   
   // Modals & Hover States
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
@@ -183,6 +191,17 @@ export default function App() {
     setTimeout(() => {
       setToastMessage(null);
     }, 4500);
+  };
+
+  const handleShareSearch = async () => {
+    const searchUrl = createSearchUrl(filters, window.location.href);
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard access is unavailable');
+      await navigator.clipboard.writeText(searchUrl);
+      showToast('Search link copied to clipboard.');
+    } catch {
+      window.prompt('Copy this search link:', searchUrl);
+    }
   };
 
   // Saved Search Handlers
@@ -438,6 +457,7 @@ export default function App() {
         viewMode={viewMode}
         setViewMode={setViewMode}
         onResetFilters={() => setFilters(INITIAL_FILTER_STATE)}
+        onShareSearch={handleShareSearch}
         onOpenSavedSearchesModal={() => setIsSavedSearchesOpen(true)}
       />
 
