@@ -10,6 +10,7 @@ import { ScheduledToursModal } from './components/ScheduledToursModal';
 import { AddListingModal } from './components/AddListingModal';
 import { SavedSearchesModal } from './components/SavedSearchesModal';
 import { MortgageCalculatorModal } from './components/MortgageCalculatorModal';
+import { RealEstateTopics } from './components/RealEstateTopics';
 import { Property, FilterState, TourBooking, AgentInquiry, SavedSearch } from './types';
 import { INITIAL_PROPERTIES } from './data/mockProperties';
 import { clearRemoteState, loadRemoteProperties, loadRemoteState, saveRemoteState } from './lib/remoteState';
@@ -600,6 +601,8 @@ export default function App() {
         )}
 
       </main>
+
+      <RealEstateTopics />
 
       {/* Property Detail Modal */}
       {detailModalProperty && (
