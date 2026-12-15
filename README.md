@@ -110,3 +110,7 @@ Both AI endpoints validate and truncate input, cancel the upstream request after
 The demo property catalog is seeded into PostgreSQL from `python-api/seed_properties.json` the first time the database starts. Favorites, saved searches, tour requests, inquiries, and user-added demo listings are stored in PostgreSQL under a random, HTTP-only browser-session cookie. Existing localStorage data is imported into a new session on its first successful sync and then removed from the browser cache.
 
 The session is anonymous and tied to one browser. There is no account system or cross-device sync. Tour requests and inquiries are stored for review; no emails or appointments are sent. Replace the sample catalog with a verified listing feed and connect an agent workflow before using this as a live marketplace. The PostgreSQL volume must be backed up in production.
+
+## Support the developer
+
+[Donate via Telegram](https://t.me/willinh023) · Message @willinh023 for donation details.
